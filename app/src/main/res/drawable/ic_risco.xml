@@ -7,7 +7,7 @@
     <!-- A lowercase r in one stroke: up the stem, then out along the arm. -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#FFFFFFFF"
+        android:strokeColor="#FF777777"
         android:strokeWidth="10"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
