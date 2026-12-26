@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/logo.svg" width="112" alt="risco logo: a white lowercase r on a black rounded square">
+<img src="docs/images/logo.svg" width="112" alt="risco logo: a grey lowercase r on a black rounded square">
 
 # risco
 
