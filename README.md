@@ -1,23 +1,36 @@
+<div align="center">
+
+<img src="docs/images/logo.svg" width="112" alt="risco logo: a white lowercase r on a black rounded square">
+
 # risco
 
-A home screen for Android that you use with one thumb. Your apps are listed by name under the
-letters along the edge of the screen: slide to a letter, slide to the app, let go.
+**A home screen for Android that you use with one thumb.**
 
-<p align="center">
-  <img src="docs/demo/demo.gif" alt="risco on a phone: one stroke from the rail opens Calculator; three apps called Authenticator look the same until :icons on shows which is Google's" width="360">
-</p>
+[![Checks](https://github.com/kayfgit/risco/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kayfgit/risco/actions/workflows/ci.yml)
+![Android 11 or later](https://img.shields.io/badge/Android-11%2B-777777)
+![No internet permission](https://img.shields.io/badge/internet%20permission-none-777777)
+[![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-777777)](LICENSE)
+
+### [Download the latest version](https://github.com/kayfgit/risco/releases/latest)
+
+[Install](#install) · [Using risco](#using-risco) · [Commands](#commands) · [For developers](#for-developers) · [Changelog](CHANGELOG.md)
+
+<img src="docs/demo/demo.gif" width="360" alt="risco on a phone: one stroke from the letters opens Calculator; three apps called Authenticator look the same until :icons on shows which is Google's">
+
+</div>
+
+<br>
 
 ## TL;DR
 
 - **What it is:** a replacement for your phone's home screen. Instead of pages of icons, there's a
-  column of letters on the edge. Every app is one thumb stroke away, and the letters never move,
-  so your thumb learns where things are.
-- **Who it's for:** anyone who knows which app they want and doesn't want to hunt for it. It's
-  built for one-handed use, works with either thumb, and works with TalkBack.
+  column of letters on the edge, and every app is one thumb stroke away.
+- **Who it's for:** anyone who knows which app they want and doesn't want to hunt for it. It works
+  with either thumb, and with TalkBack.
 - **What it costs you:** nothing. It's free, has no ads, can't go online, and does nothing in the
   background.
-- **How to get it:** download the APK from the latest release, open it, and type `:default` in
-  search when you want it as your home screen. Full steps are [below](#install).
+- **How to get it:** download it, open it, and make it your home screen when you're ready. The
+  steps are [below](#install).
 
 | Quick facts | |
 |---|---|
@@ -27,9 +40,39 @@ letters along the edge of the screen: slide to a letter, slide to the app, let g
 | Battery | Nothing runs in the background, so it only uses battery while you're looking at it |
 | Internet | None. risco has no permission to go online, so nothing about you leaves the phone |
 | Permissions | Two: opening the notification shade, and asking Android to uninstall an app you chose |
-| Price | Free, no ads, open source ([GPL-3.0](LICENSE)) |
+| Price | Free, no ads, open source |
 | Phones | Android 11 or newer |
 | Languages | English, German, Portuguese, Spanish, French, Russian, Japanese |
+
+## What it does
+
+### One stroke to any app
+
+Press the letters, slide to the one you want, slide to the app, let go. The letters never move, so
+your thumb learns where things are.
+
+<p align="center"><img src="docs/images/stroke.png" width="360" alt="The apps under C listed next to the letters, with a finger on Calculator, which is highlighted"></p>
+
+### Search that also takes commands
+
+Swipe up and type a few letters of an app, or its initials: *gm* finds *Google Maps*. Start with a
+colon and you can change risco itself, with suggestions as you type.
+
+<p align="center"><img src="docs/images/search.png" width="360" alt="With :ic typed, the suggestion above the keyboard reads: :icons, Show or hide app icons"></p>
+
+### Only names, or icons too
+
+risco starts with plain names. If some of your apps are called the same, `:icons on` adds small
+grey icons to tell them apart.
+
+<p align="center"><img src="docs/images/icons.png" width="360" alt="Three apps named Authenticator, each with its own grey icon, and a finger on the second"></p>
+
+### And also
+
+- **Your favourites on home,** along with widgets, websites and chats.
+- **Your own names** for apps, and the ones you don't want to see hidden.
+- **Letters for your language:** a Russian phone gets А to Я as well, a Japanese one the kana rows.
+- **App shortcuts,** like New message or New tab, by holding an app.
 
 ## Install
 
@@ -100,11 +143,7 @@ its apps. Search, notifications, and wallpaper and widgets are in the actions me
 and pinned app, since swipes and holds on home go to TalkBack. A widget's actions menu moves,
 resizes and removes it a step at a time.
 
----
-
 ## For developers
-
-Everything below is for building, changing or reviewing risco.
 
 ### Build
 
@@ -120,37 +159,6 @@ You need JDK 17 and the Android SDK (platform 34, build-tools 34). Android Studi
 A copy you build yourself is signed with a different key from the releases, so it can't update a
 release install or the other way round. Uninstall one before installing the other. Installing
 doesn't replace the phone's launcher; that only happens with `:default`.
-
-### What's where
-
-```
-app/src/main/java/com/kayf/risco/   the app (Kotlin, no libraries beyond Kotlin's own)
-app/src/main/res/                   layouts, strings, and the six translations (values-xx)
-app/src/test/java/com/kayf/risco/   unit tests, run on the PC (Robolectric for Android parts)
-docs/design.md                      where risco might go next, with the reasoning
-docs/model.py, docs/usage.py        the timing model and launch statistics behind design.md
-docs/demo/                          the README's GIF and the scripts that record it
-.github/workflows/                  ci.yml for every push and PR, release.yml for tags
-install-local.ps1                   build, install and open on a connected phone
-```
-
-| File | |
-|---|---|
-| [Drag.kt](app/src/main/java/com/kayf/risco/Drag.kt) | The whole gesture, with no Android in it, so it's tested on the PC |
-| [RailView.kt](app/src/main/java/com/kayf/risco/RailView.kt) | Feeds touches to `Drag` and draws what it says |
-| [Alphabet.kt](app/src/main/java/com/kayf/risco/Alphabet.kt) | Which letters the rail shows, and which letter a name goes under |
-| [Fuzzy.kt](app/src/main/java/com/kayf/risco/Fuzzy.kt) | Search ranking and accent folding |
-| [Commands.kt](app/src/main/java/com/kayf/risco/Commands.kt) | The `:` line |
-| [Apps.kt](app/src/main/java/com/kayf/risco/Apps.kt) | Installed apps, kept up to date by the system |
-| [Store.kt](app/src/main/java/com/kayf/risco/Store.kt) | Pins, hidden apps, names and settings, saved on the phone |
-| [Shortcuts.kt](app/src/main/java/com/kayf/risco/Shortcuts.kt) | App shortcuts and pinned websites or chats |
-| [Widgets.kt](app/src/main/java/com/kayf/risco/Widgets.kt) | Widgets on home, and how `:widget` names them |
-| [WidgetEditor.kt](app/src/main/java/com/kayf/risco/WidgetEditor.kt) | Moving and resizing a widget |
-| [Hold.kt](app/src/main/java/com/kayf/risco/Hold.kt) | A press held still, for home's menu and a widget's |
-| [HomeRoot.kt](app/src/main/java/com/kayf/risco/HomeRoot.kt) | Swipes and holds on home |
-| [Access.kt](app/src/main/java/com/kayf/risco/Access.kt) | TalkBack and Switch Access actions |
-| [PinActivity.kt](app/src/main/java/com/kayf/risco/PinActivity.kt) | Confirms a website or chat another app wants on home |
-| [MainActivity.kt](app/src/main/java/com/kayf/risco/MainActivity.kt) | Home, search and wiring |
 
 ### Contributing
 
@@ -169,7 +177,48 @@ Two rules shape risco:
 - **Plain words on screen.** Menus and messages use plain, capitalised words ("Uninstall", not
   `rm`). Commands stay short because they're typed.
 
-### Releasing
+### More
+
+<details>
+<summary><b>What's where</b></summary>
+<br>
+
+```
+app/src/main/java/com/kayf/risco/   the app (Kotlin, no libraries beyond Kotlin's own)
+app/src/main/res/                   layouts, strings, and the six translations (values-xx)
+app/src/test/java/com/kayf/risco/   unit tests, run on the PC (Robolectric for Android parts)
+docs/design.md                      where risco might go next, with the reasoning
+docs/model.py, docs/usage.py        the timing model and launch statistics behind design.md
+docs/demo/                          the README's GIF and the scripts that record it
+docs/images/                        the README's logo and still pictures
+.github/workflows/                  ci.yml for every push and PR, release.yml for tags
+install-local.ps1                   build, install and open on a connected phone
+```
+
+| File | |
+|---|---|
+| [Drag.kt](app/src/main/java/com/kayf/risco/Drag.kt) | The whole gesture, with no Android in it, so it's tested on the PC |
+| [RailView.kt](app/src/main/java/com/kayf/risco/RailView.kt) | Feeds touches to `Drag` and draws what it says |
+| [Alphabet.kt](app/src/main/java/com/kayf/risco/Alphabet.kt) | Which letters the rail shows, and which letter a name goes under |
+| [Fuzzy.kt](app/src/main/java/com/kayf/risco/Fuzzy.kt) | Search ranking and accent folding |
+| [Commands.kt](app/src/main/java/com/kayf/risco/Commands.kt) | The `:` line |
+| [Apps.kt](app/src/main/java/com/kayf/risco/Apps.kt) | Installed apps, kept up to date by the system |
+| [AppCache.kt](app/src/main/java/com/kayf/risco/AppCache.kt) | App names and icons kept between starts, so a restart doesn't read every app again |
+| [Store.kt](app/src/main/java/com/kayf/risco/Store.kt) | Pins, hidden apps, names and settings, saved on the phone |
+| [Shortcuts.kt](app/src/main/java/com/kayf/risco/Shortcuts.kt) | App shortcuts and pinned websites or chats |
+| [Widgets.kt](app/src/main/java/com/kayf/risco/Widgets.kt) | Widgets on home, and how `:widget` names them |
+| [WidgetEditor.kt](app/src/main/java/com/kayf/risco/WidgetEditor.kt) | Moving and resizing a widget |
+| [Hold.kt](app/src/main/java/com/kayf/risco/Hold.kt) | A press held still, for home's menu and a widget's |
+| [HomeRoot.kt](app/src/main/java/com/kayf/risco/HomeRoot.kt) | Swipes and holds on home |
+| [Access.kt](app/src/main/java/com/kayf/risco/Access.kt) | TalkBack and Switch Access actions |
+| [PinActivity.kt](app/src/main/java/com/kayf/risco/PinActivity.kt) | Confirms a website or chat another app wants on home |
+| [MainActivity.kt](app/src/main/java/com/kayf/risco/MainActivity.kt) | Home, search and wiring |
+
+</details>
+
+<details>
+<summary><b>Releasing</b></summary>
+<br>
 
 1. Raise `versionCode` and `versionName` in `app/build.gradle.kts`.
 2. In `CHANGELOG.md`, move what's under Unreleased into a `## <version> - <date>` section that
@@ -181,7 +230,11 @@ signed with the release key from the repository's secrets, checks the signature,
 release with the APK attached. The key and its password are also in `.env` (never committed) with
 the key file outside the repository; both need backing up, since a lost key means no more updates.
 
-### How the quick facts were measured
+</details>
+
+<details>
+<summary><b>How the quick facts were measured</b></summary>
+<br>
 
 On a Galaxy A36 (Android 17) with 107 apps and icons on, with the phone unlocked:
 
@@ -196,3 +249,13 @@ On a Galaxy A36 (Android 17) with 107 apps and icons on, with the phone unlocked
 - **Background and internet:** the manifest has two activities and no services, receivers or
   scheduled jobs, and asks only for `EXPAND_STATUS_BAR` and `REQUEST_DELETE_PACKAGES`, with no
   `INTERNET`.
+
+</details>
+
+## License
+
+Copyright (C) 2026 Kayf
+
+risco is free software: you can redistribute it and/or modify it under the terms of the GNU General
+Public License as published by the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version. See [LICENSE](LICENSE).

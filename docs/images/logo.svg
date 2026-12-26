@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="risco">
+  <!-- The app icon (app/src/main/res/drawable/ic_risco.xml), cropped the way a launcher shows it.
+       The grey edge keeps the black square visible on a dark page. -->
+  <path stroke="#777" d="M36 .5C9.4 .5 .5 9.4 .5 36s8.9 35.5 35.5 35.5S71.5 62.6 71.5 36 62.6 .5 36 .5z"/>
+  <path transform="translate(-18 -18)" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M41 76V54C41 43 49 35 59 35C63 35 66 36 69 38"/>
+</svg>

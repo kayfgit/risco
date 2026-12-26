@@ -11,6 +11,8 @@
 - The README starts with a plain-words summary and quick facts (size, memory, battery, permissions)
   for people using risco, with building, contributing and releasing moved to a section for
   developers below.
+- The README has risco's icon on top, badges, and pictures of what risco does, in the same style as
+  Lupa and Tecla.
 
 ## 0.2.0 - 2026-11-19
 
