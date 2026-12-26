@@ -34,7 +34,7 @@
 
 | Quick facts | |
 |---|---|
-| Download size | 145 KB |
+| Download size | 149 KB |
 | Memory | About 40 MB while it's your home screen |
 | Start-up | Your apps are back about a fifth of a second after the phone restarts |
 | Battery | Nothing runs in the background, so it only uses battery while you're looking at it |
@@ -238,7 +238,7 @@ the key file outside the repository; both need backing up, since a lost key mean
 
 On a Galaxy A36 (Android 17) with 107 apps and icons on, with the phone unlocked:
 
-- **Download size:** `risco-0.2.0.apk` is 144,770 bytes; the current build is 149,326. Release
+- **Download size:** `risco-0.2.1.apk` is about 149,300 bytes. Release
   builds are shrunk with R8 and use no libraries beyond Kotlin's own.
 - **Memory:** `adb shell dumpsys meminfo com.kayf.risco`, sampled every ~0.15 s after
   `am force-stop` and `am start`, peaks at 38–39 MB total PSS and settles at 38 MB. Without the

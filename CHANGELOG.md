@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.2.1 - 2026-12-26
+
+**TL;DR**
+- Your apps are back almost at once after the phone restarts, instead of up to two seconds later.
+- risco uses far less memory while it starts.
+- The icon is a softer grey on black.
+- To update, install `risco-0.2.1.apk` below over the version you have. Your pins and settings stay.
+
+**Details**
+
 - risco remembers app names and icons between starts, so after a restart your apps are back in
   about 0.2 seconds instead of up to 2, and it no longer briefly uses over 150 MB while reading
   them. Turning icons on reads every icon again, which picks up a new icon theme.
