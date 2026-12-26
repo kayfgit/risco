@@ -9,6 +9,7 @@ redone exactly after the look changes.
 | [Inject.java](Inject.java) | Plays `demo.txt` on the phone through Android's input manager, the way scrcpy does, so the strokes are smooth and repeatable |
 | [rec.sh](rec.sh) | Records the screen on the phone while the script plays, then pulls the video |
 | [render.py](render.py) | Trims the video, draws the thumb (Android doesn't show injected touches) and the captions, and writes the GIF |
+| [stills.py](stills.py) | Cuts the README's still pictures in `docs/images` out of `demo.gif` |
 | [run.sh](run.sh) | Plays any script, for trying out a single stroke |
 
 The rows and letters in `story.py` are pixel positions on a 1080×2340 phone with the author's
@@ -29,6 +30,7 @@ MSYS_NO_PATHCONV=1 adb push classes.dex /data/local/tmp/inject.dex
 python story.py          # writes demo.txt, touches.json, story.json
 bash rec.sh take         # records take.mp4 on the phone
 python render.py take.mp4 demo   # writes demo.mp4 and demo.gif
+python stills.py         # cuts the README's pictures; check its frame numbers first
 ```
 
 Before recording: a plain black wallpaper, icons off (`:icons off`, since the take turns them on),
